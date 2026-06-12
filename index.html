@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<script type="application/json" id="cowork-artifact-meta">
+{"name":"Ai Competition Dashboard","schemaVersion":1,"description":"AI 比赛匹配看板","mcpTools":["mcp__workspace__bash"],"mcpServerNames":["workspace"]}
+</script>
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI比赛匹配看板</title>
+<style>
+
+:root{color-scheme:dark;--bg:#0c0c16;--sf:#161626;--card:#1e1e32;--hover:#26263e;--t1:#e6e3db;--t2:#9898ac;--t3:#6a6a80;--gold:#c9a44b;--gold-d:#7a6430;--blue:#5b8ca8;--hi:#c9973a;--mid:#7a9a5a;--lo:#6a6a6a;--brd:#2a2a3e;--brd-l:#33334e;--r:6px;--rl:10px;--red:#d4785a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.55;min-height:100vh}
+.app{max-width:1200px;margin:0 auto;padding:24px 20px 48px}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--brd);flex-wrap:wrap;gap:12px}
+.hl h1{font-family:Georgia,serif;font-size:20px;font-weight:400;letter-spacing:.03em}
+.hl .sb{font-size:11px;color:var(--t3);margin-top:2px}
+.hr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tt{font-size:10px;color:var(--t3)}.tt span{color:var(--t2)}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--brd-l);border-radius:var(--r);background:var(--sf);color:var(--t1);font-size:11px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.btn:hover{background:var(--hover);border-color:var(--gold-d)}
+.btn-p{background:var(--gold);border-color:var(--gold);color:#1a1a14;font-weight:500}.btn-p:hover{background:#d4b35a}
+.btn-sm{padding:3px 8px;font-size:10px}.btn:disabled{opacity:.45;cursor:not-allowed}.btn svg{width:12px;height:12px}
+.tabs{display:flex;gap:0;margin-bottom:18px;border-bottom:1px solid var(--brd)}
+.tab{padding:7px 16px;font-size:12px;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s}
+.tab:hover{color:var(--t1)}.tab-a{color:var(--gold);border-bottom-color:var(--gold)}
+.stats{display:flex;gap:12px;margin-bottom:18px}
+.sc{flex:1;background:var(--sf);border:1px solid var(--brd);border-radius:var(--rl);padding:12px 16px}
+.sc .v{font-family:Georgia,serif;font-size:24px;color:var(--gold)}
+.sc .l{font-size:10px;color:var(--t3);margin-top:2px}
+.fb{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.fg{display:flex;align-items:center;gap:5px}
+.fl{font-size:10px;color:var(--t3);letter-spacing:.04em;text-transform:uppercase}
+.fs{padding:4px 22px 4px 8px;background:var(--sf);border:1px solid var(--brd);border-radius:var(--r);color:var(--t1);font-size:11px;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236a6a80' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
+.fs:focus{outline:none;border-color:var(--gold-d)}
+.tag-filters{display:flex;gap:4px;flex-wrap:wrap}
+.tf{padding:2px 8px;border-radius:14px;font-size:10px;cursor:pointer;border:1px solid var(--brd);background:transparent;color:var(--t3);transition:all .12s}
+.tf:hover{border-color:var(--gold-d);color:var(--t1)}.tf-a{background:var(--gold-d);border-color:var(--gold-d);color:var(--t1)}
+.mt{background:var(--sf);border:1px solid var(--brd);border-radius:var(--rl);overflow:hidden}
+.mt-h{display:grid;grid-template-columns:52px minmax(120px,1fr) minmax(140px,1.4fr) 130px 80px 80px 160px;gap:10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--brd-l);font-size:9px;color:var(--t3);letter-spacing:.05em;text-transform:uppercase;align-items:center}
+.mt-r{display:grid;grid-template-columns:52px minmax(120px,1fr) minmax(140px,1.4fr) 130px 80px 80px 160px;gap:10px;padding:10px 14px;align-items:center;border-bottom:1px solid var(--brd);font-size:12px;transition:background .12s}
+.mt-r:hover{background:var(--hover)}.mt-r:last-child{border-bottom:none}
+.score-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:13px;font-weight:500;flex-shrink:0}
+.sd-h{background:rgba(201,151,58,.14);color:var(--hi)}.sd-m{background:rgba(122,154,90,.11);color:var(--mid)}.sd-l{background:rgba(106,106,106,.09);color:var(--lo)}
+.pn{font-weight:500;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell{overflow:hidden}.cell-name{font-weight:500;font-size:12px}.cell-meta{font-size:10px;color:var(--t3);margin-top:1px}
+.prize{font-size:11px;color:var(--t2);line-height:1.35}
+.dl-text{font-size:11px;color:var(--t2)}.dl-text.urg{color:var(--red);font-weight:500}
+.links{display:flex;flex-direction:column;gap:2px}
+.links a{font-size:10px;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:2px}
+.links a:hover{text-decoration:underline}.links a svg{width:10px;height:10px}
+.tags{display:flex;gap:3px;flex-wrap:wrap}
+.tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;letter-spacing:.03em}
+.tag-app{background:rgba(201,151,58,.12);color:var(--gold)}
+.tag-algo{background:rgba(91,140,168,.14);color:var(--blue)}
+.tag-ind{background:rgba(140,120,180,.12);color:#b8a0d8}
+.tag-prod{background:rgba(122,154,90,.12);color:var(--mid)}
+.tag-oss{background:rgba(160,200,140,.12);color:#a0c88c}
+.tag-ds{background:rgba(180,150,120,.12);color:#c8a060}
+.tag-social{background:rgba(200,140,120,.12);color:#d49080}
+.panel{display:none}.panel-a{display:block}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:10px;color:var(--t3);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:7px 10px;background:var(--card);border:1px solid var(--brd);border-radius:var(--r);color:var(--t1);font-size:12px;font-family:inherit}
+.form-group textarea{min-height:80px;resize:vertical}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--gold-d)}
+.form-row{display:flex;gap:10px}.form-row .form-group{flex:1}
+.card{background:var(--sf);border:1px solid var(--brd);border-radius:var(--rl);padding:16px;margin-bottom:12px}
+.card-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.card-h h3{font-size:13px;font-weight:500;font-family:Georgia,serif}
+.src-row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--card);border-radius:var(--r);margin-bottom:4px;font-size:11px}
+.src-row span{color:var(--t1)}.src-row small{color:var(--t3);margin-left:6px}
+.src-row .src-actions{display:flex;gap:4px}
+.src-row .src-actions button{font-size:10px;padding:2px 6px;border:1px solid var(--brd-l);border-radius:3px;background:transparent;color:var(--t3);cursor:pointer}
+.src-row .src-actions button:hover{color:var(--t1);border-color:var(--gold-d)}
+.src-row .src-actions .btn-del:hover{color:var(--red);border-color:var(--red)}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--sf);border:1px solid var(--brd-l);border-radius:var(--rl);padding:20px;width:90%;max-width:500px;max-height:85vh;overflow-y:auto}
+.modal h2{font-family:Georgia,serif;font-size:16px;margin-bottom:16px;font-weight:400}
+.modal .btn-row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;bottom:20px;right:20px;padding:8px 16px;background:var(--card);border:1px solid var(--gold-d);border-radius:var(--r);color:var(--t1);font-size:11px;z-index:100;animation:ti .3s ease,to .3s ease 3s forwards;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+@keyframes ti{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes to{to{opacity:0;transform:translateY(-8px)}}
+.es{text-align:center;padding:48px 20px}
+.es .ic{font-size:40px;margin-bottom:12px;opacity:.3}
+.es h3{font-family:Georgia,serif;font-size:16px;color:var(--t2);margin-bottom:6px;font-weight:400}
+.es p{font-size:11px;color:var(--t3);max-width:360px;margin:0 auto 14px}
+.sp{display:inline-block;width:14px;height:14px;border:2px solid var(--brd-l);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+input[type=file]{font-size:11px;color:var(--t2)}
+.srt-h{cursor:pointer;user-select:none;transition:color .12s}.srt-h:hover{color:var(--gold)}.srt-i{font-size:8px;display:inline-block;width:14px} input[type=file]::file-selector-button{padding:4px 10px;border:1px solid var(--brd-l);border-radius:var(--r);background:var(--sf);color:var(--t1);cursor:pointer;margin-right:8px;font-size:11px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hd"><div class="hl"><h1>AI 比赛匹配看板</h1><div class="sb">项目 x 竞赛 · 资格匹配 · 每日凌晨自动搜索</div></div><div class="hr"><div class="tt"><span id="lst">-</span> 上次搜索</div><button class="btn btn-p" onclick="doRefresh()" id="rb"><svg viewBox="0 0 14 14" fill="none"><path d="M6 1.5A5.5 5.5 0 0 0 1 7.5M1.5 6.5A5.5 5.5 0 0 1 11.2 2.5M12.5 7.5A5.5 5.5 0 0 1 2.8 11.5M11.2 2.5H9m2.2 0V0.3M2.8 11.5H5m-2.2 0v2.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>立即搜索</button></div></header>
+<div class="tabs"><div class="tab tab-a" id="tab-matches" onclick="switchTab('matches')">比赛匹配</div><div class="tab" id="tab-projects" onclick="switchTab('projects')">项目管理</div><div class="tab" id="tab-sources" onclick="switchTab('sources')">信息源</div></div>
+<div class="panel panel-a" id="panel-matches">
+<div class="stats" id="stats"></div>
+<div class="fb"><div class="fg"><span class="fl">项目</span><select class="fs" id="pf" onchange="af()"><option value="all">全部项目</option></select></div><div class="fg"><span class="fl">特征</span><div class="tag-filters" id="tagFilters"></div></div><div class="fg"><span class="fl">最低匹配</span><select class="fs" id="sf" onchange="af()"><option value="0">全部</option><option value="70">>=70</option><option value="60">>=60</option><option value="50">>=50</option></select></div><div class="fg"><button class="btn btn-sm" id="expBtn" onclick="toggleExpired()">显示已截止</button></div></div>
+<div id="mt-container"></div></div>
+<div class="panel" id="panel-projects">
+<div class="card"><div class="card-h"><h3>上传新项目 PRD</h3></div><div class="form-group"><label>PRD 文件 (.md)</label><input type="file" id="prdFile" accept=".md,.txt"></div><div class="form-group"><label>项目名</label><input type="text" id="prdName" placeholder="项目名称"></div><button class="btn btn-p" onclick="uploadPRD()">提交 PRD</button></div>
+<div id="projectsList"></div></div>
+<div class="panel" id="panel-sources">
+<div class="card"><div class="card-h"><h3>添加信息源</h3></div><div class="form-row"><div class="form-group"><label>名称</label><input type="text" id="srcName" placeholder="例如：天池大赛"></div><div class="form-group"><label>URL</label><input type="text" id="srcUrl" placeholder="https://..."></div></div><div class="form-row"><div class="form-group"><label>类型</label><select id="srcType"><option>平台</option><option>社区</option><option>活动</option><option>媒体</option><option>聚合</option><option>学术</option><option>其他</option></select></div><div class="form-group" style="align-self:flex-end"><button class="btn btn-p btn-sm" onclick="addSource()">添加</button></div></div></div>
+<div class="card"><div class="card-h"><h3>当前信息源</h3><span style="font-size:10px;color:var(--t3)" id="srcCount"></span></div><div id="sourcesList"></div></div></div></div>
+<div class="modal-bg" id="modalBg" onclick="closeModal()"><div class="modal" id="modal" onclick="event.stopPropagation()"></div></div><script>
+var D = {"_meta": {"last_search": "2026-06-12T01:12:42+08:00", "total_matches": 17, "total_competitions_found": 30, "projects_scanned": 1}, "matches": [{"match_id": "match_001", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "Build in Bilibili·AI创造公开赛", "competition_url": "https://www.bilibili.com/blackboard/activity-aicreation2026.html", "register_url": "https://www.bilibili.com/blackboard/activity-aicreation2026.html", "platform": "B站哔哩哔哩", "type": "评选", "feature_tags": ["应用创新", "个人生产率"], "deadline": "2026-08-20T23:59:59+08:00", "submit_deadline": "2026-08-20T23:59:59+08:00", "prize": "超130万元奖金池，冠军100万元", "format": "线上", "eligibility": "无限制，全民可参与", "free": true, "match_score": 78, "match_detail": {"domain": 32, "stage": 18, "tech": 10, "audience": 10, "accessibility": 8}, "rationale": "B站核心创作者群与上镜精灵受众完全重叠；公开做产品的赛制适合原型阶段项目；纯线上无门槛", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_002", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "CICAS 2026 全国人工智能应用场景创新挑战赛 — 智能视听赛道", "competition_url": "https://www.cicas.cn/", "register_url": "https://www.cicas.cn/Reg/Detail/294", "platform": "中国人工智能学会", "type": "创业", "feature_tags": ["应用创新", "行业应用", "算法模型"], "deadline": "2026-06-30T24:00:00+08:00", "submit_deadline": "2026-06-30T24:00:00+08:00", "prize": "创业资源对接 + 产业基金 + 政策支持", "format": "混合", "eligibility": "OPC/个人组、高校种子组、企业初创/成长组", "free": true, "match_score": 70, "match_detail": {"domain": 30, "stage": 18, "tech": 12, "audience": 8, "accessibility": 2}, "rationale": "智能视听赛道覆盖CV+语音+多模态，与上镜精灵核心技术栈高度匹配；OPC个人组可参赛；报名截止6/30时间紧迫", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_003", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "第三届全球数智教育创新大赛 — AI for Teaching and Learning赛道", "competition_url": "https://diidea.pku.edu.cn/competition2026/index.html", "register_url": "https://diidea.pku.edu.cn/competition2026/index.html", "platform": "北京大学 DI-IDEA联盟", "type": "学术", "feature_tags": ["应用创新", "行业应用"], "deadline": "2026-08-31T23:59:59+08:00", "submit_deadline": "2026-08-31T23:59:59+08:00", "prize": "金奖3万元 + 价值3万元Tokens", "format": "线上", "eligibility": "高校师生、研究机构、开发者团队均可", "free": true, "match_score": 69, "match_detail": {"domain": 28, "stage": 18, "tech": 8, "audience": 7, "accessibility": 8}, "rationale": "AI for T&L赛道与教育科技关键词高度匹配；上镜精灵的镜头表现力训练属AI教学工具范畴", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_004", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "2026科大讯飞AI开发者大赛 — 语音/教育赛题", "competition_url": "https://challenge.xfyun.cn/", "register_url": "https://challenge.xfyun.cn/", "platform": "科大讯飞", "type": "数据科学", "feature_tags": ["应用创新", "算法模型", "行业应用"], "deadline": "2026-10-31T23:59:59+08:00", "submit_deadline": "2026-10-31T23:59:59+08:00", "prize": "各赛题不等，含奖金+Token资源+创业孵化+讯飞生态支持", "format": "线上", "eligibility": "全球开发者，个人或团队均可", "free": true, "match_score": 68, "match_detail": {"domain": 26, "stage": 18, "tech": 12, "audience": 7, "accessibility": 5}, "rationale": "含语音合成/识别/教育赛题，与上镜精灵TTS+教育方向高度相关；108道赛题覆盖广；首次设Skill赛道", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_005", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "DreamSeed种梦计划 — AI应用开发大赛", "competition_url": "https://www.aitop100.cn/infomation/details/33910.html", "register_url": "", "platform": "DreamSeed", "type": "创业", "feature_tags": ["应用创新", "个人生产率"], "deadline": "2026-06-25T23:59:59+08:00", "submit_deadline": "2026-06-25T23:59:59+08:00", "prize": "50万元现金奖金池", "format": "线上", "eligibility": "个人开发者可参赛，不限背景", "free": true, "match_score": 62, "match_detail": {"domain": 22, "stage": 18, "tech": 8, "audience": 6, "accessibility": 8}, "rationale": "AI应用开发赛道包容性强；上镜精灵原型可快速提交参赛；报名截止6/25时间紧张", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_006", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "2026全民AI创作大赛 — AI数字人/智能体赛道", "competition_url": "https://news.dayoo.com/guangdong/202605/23/139996_54963050.htm", "register_url": "", "platform": "广东省/拍我AI", "type": "评选", "feature_tags": ["应用创新", "个人生产率"], "deadline": "2026-08-31T23:59:59+08:00", "submit_deadline": "2026-08-31T23:59:59+08:00", "prize": "丰厚奖金+证书+平台资源", "format": "线上", "eligibility": "不限年龄学历，全民可参与", "free": true, "match_score": 61, "match_detail": {"domain": 22, "stage": 18, "tech": 5, "audience": 8, "accessibility": 8}, "rationale": "AI数字人/智能体赛道可匹配上镜精灵的实时反馈教练形态；截止日期充裕；零门槛参赛", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_007", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "抖音AI创作大赛", "competition_url": "https://www.qbitai.com/2026/06/433832.html", "register_url": "", "platform": "抖音/即梦", "type": "评选", "feature_tags": ["个人生产率", "应用创新"], "deadline": "2026-08-20T23:59:59+08:00", "submit_deadline": "2026-08-20T23:59:59+08:00", "prize": "400万现金+2000万积分，冠军100万现金", "format": "线上", "eligibility": "全民可参与，个人/团队均可", "free": true, "match_score": 59, "match_detail": {"domain": 18, "stage": 18, "tech": 5, "audience": 10, "accessibility": 8}, "rationale": "上镜精灵直接服务内容创作者的镜头表现力，与抖音创作者生态重叠；但比赛侧重AI叙事片而非工具开发", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_008", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "第二届'秒哒杯'人工智能通识应用大赛暨青创OPC创意大赛", "competition_url": "https://www.aitop100.cn/infomation/details/33800.html", "register_url": "https://www.aitop100.cn/infomation/details/33800.html", "platform": "百度智能云", "type": "评选", "feature_tags": ["应用创新", "个人生产率"], "deadline": "2026-06-30T23:59:59+08:00", "submit_deadline": "2026-06-30T23:59:59+08:00", "prize": "一等奖3000元+创业资金包+百度实习机会", "format": "线上", "eligibility": "高校师生、企事业单位人员、青年创业者及OPC实践者", "free": true, "match_score": 58, "match_detail": {"domain": 20, "stage": 18, "tech": 5, "audience": 8, "accessibility": 7}, "rationale": "零代码AI应用赛道适合快速验证原型；OPC模式匹配独立开发者；但技术栈与百度平台绑定", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_009", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "'华为云杯'2026人工智能OPC应用创新大赛", "competition_url": "http://www.sipac.gov.cn/kjhxxhj/toutiao/202604/11778853d99946329b3edbe6f0d905b1.shtml", "register_url": "https://developer.huaweicloud.com/", "platform": "华为云/苏州工业园区", "type": "创业", "feature_tags": ["应用创新", "个人生产率"], "deadline": "2026-07-31T23:59:59+08:00", "submit_deadline": "2026-07-31T23:59:59+08:00", "prize": "创客赛道最高10万元+华为云资源+苏州园区政策", "format": "线上", "eligibility": "全社会开放，个人/高校/创业团队均可", "free": true, "match_score": 57, "match_detail": {"domain": 20, "stage": 18, "tech": 5, "audience": 8, "accessibility": 6}, "rationale": "OPC主题匹配独立开发者模式；AI应用创新方向包容；但技术栈向华为云倾斜", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_010", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "第八届浦东新区人工智能创新应用竞赛", "competition_url": "https://1574988621815.huodongxing.com/event/2864248669100", "register_url": "https://1574988621815.huodongxing.com/event/2864248669100", "platform": "浦东新区政府", "type": "评选", "feature_tags": ["应用创新", "行业应用"], "deadline": "2026-07-31T23:59:59+08:00", "submit_deadline": "2026-07-31T23:59:59+08:00", "prize": "政策对接+资本对接+技能证书", "format": "混合", "eligibility": "个人或团队均可，分专业组和应用组", "free": true, "match_score": 56, "match_detail": {"domain": 20, "stage": 18, "tech": 5, "audience": 7, "accessibility": 6}, "rationale": "政府级赛事有政策资源价值；AI应用组可匹配上镜精灵产品形态；个人开发者可参与", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_011", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "星海杯AIGC全球挑战赛", "competition_url": "https://www.aitop100.cn/infomation/details/33910.html", "register_url": "", "platform": "星海杯组委会", "type": "评选", "feature_tags": ["应用创新", "个人生产率"], "deadline": "2026-07-31T23:59:59+08:00", "submit_deadline": "2026-07-31T23:59:59+08:00", "prize": "高额现金奖+平台资源", "format": "线上", "eligibility": "个人/团队均可，全球创作者", "free": true, "match_score": 55, "match_detail": {"domain": 16, "stage": 18, "tech": 5, "audience": 8, "accessibility": 8}, "rationale": "AI视频创作赛道与上镜精灵的创作者受众有重叠；但比赛侧重内容创作而非工具开发", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_012", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "AdventureX 2026 全球青年创造者黑客松", "competition_url": "https://adventure-x.org/zh", "register_url": "https://adventure-x.org/zh", "platform": "AdventureX", "type": "黑客松", "feature_tags": ["应用创新", "个人生产率"], "deadline": "2026-07-22T10:00:00+08:00", "submit_deadline": "2026-07-22T10:00:00+08:00", "prize": "100万元奖金池+60万元参赛补贴", "format": "线下", "eligibility": "全球青年创造者，免费报名选拔", "free": true, "match_score": 55, "match_detail": {"domain": 22, "stage": 16, "tech": 8, "audience": 6, "accessibility": 3}, "rationale": "AI创作主题契合；超高奖金池；但需线下到杭州参赛，搁置阶段项目可能时间不足", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_013", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "2026CCL系列赛 — 中文NLP评测大赛", "competition_url": "https://tianchi.aliyun.com/competition/ctf/", "register_url": "https://tianchi.aliyun.com/competition/ctf/", "platform": "阿里云天池/CCL", "type": "数据科学", "feature_tags": ["算法模型"], "deadline": "2026-12-31T23:59:59+08:00", "submit_deadline": "2026-12-31T23:59:59+08:00", "prize": "¥40,000元奖金池", "format": "线上", "eligibility": "全球开发者，个人或团队均可", "free": true, "match_score": 54, "match_detail": {"domain": 14, "stage": 16, "tech": 12, "audience": 4, "accessibility": 8}, "rationale": "中文NLP评测与上镜精灵的中文NLP技术栈匹配；但偏算法评测而非应用开发，与商用产品方向有差异", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_014", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "Microsoft Agents League Hack @ AI Skills Fest", "competition_url": "https://developer.microsoft.com/en-us/reactor/series/S-1658/", "register_url": "https://developer.microsoft.com/en-us/reactor/series/S-1658/", "platform": "Microsoft Reactor", "type": "黑客松", "feature_tags": ["应用创新"], "deadline": "2026-06-12T23:59:59+08:00", "submit_deadline": "2026-06-12T23:59:59+08:00", "prize": "奖项+曝光+Microsoft技术资源", "format": "线上", "eligibility": "全球开发者，免费参与", "free": true, "match_score": 54, "match_detail": {"domain": 18, "stage": 18, "tech": 5, "audience": 5, "accessibility": 8}, "rationale": "AI Agent赛道可包装上镜精灵为AI教练Agent；但技术栈绑定Microsoft生态；今天(6/12)是最后一天", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_015", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "UCWS 黑客松大赛 (AI Agent) — 线上+新加坡决赛", "competition_url": "https://9462631865281.huodongxing.com/event/3861560304400", "register_url": "https://9462631865281.huodongxing.com/event/3861560304400", "platform": "灵思先见/活动行", "type": "黑客松", "feature_tags": ["应用创新", "个人生产率"], "deadline": "2026-06-13T18:00:00+08:00", "submit_deadline": "2026-06-13T18:00:00+08:00", "prize": "40,000美元（4赛道×10,000美元）", "format": "混合", "eligibility": "全球开发者，无限制", "free": true, "match_score": 54, "match_detail": {"domain": 18, "stage": 16, "tech": 8, "audience": 7, "accessibility": 5}, "rationale": "Agent应用赛道可包装上镜精灵为AI教练Agent；全球化赛事曝光价值高；线下决赛在新加坡参与成本高", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_016", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "Qoder码力星期四·AI智能体大赛（天池/海信）", "competition_url": "https://tianchi.aliyun.com/competition/ctf/", "register_url": "https://tianchi.aliyun.com/competition/ctf/", "platform": "阿里云天池/海信", "type": "数据科学", "feature_tags": ["应用创新"], "deadline": "2026-06-22T23:59:59+08:00", "submit_deadline": "2026-06-22T23:59:59+08:00", "prize": "企业资源+阿里生态支持", "format": "线上", "eligibility": "开发者个人或团队均可", "free": true, "match_score": 53, "match_detail": {"domain": 18, "stage": 18, "tech": 7, "audience": 5, "accessibility": 5}, "rationale": "AI智能体大赛包容性强；上镜精灵的实时反馈Agent形态可参赛；但赛题偏企业CAD场景", "discovered_at": "2026-06-12T01:50:00+08:00"}, {"match_id": "match_017", "project_id": "proj_001", "project_name": "神灯AI·上镜训练助手（上镜精灵）", "competition_name": "OpenAIRE AI Hackathon 2026", "competition_url": "https://www.openaire.eu/announcement-openaire-ai-hackathon", "register_url": "https://www.openaire.eu/", "platform": "OpenAIRE", "type": "黑客松", "feature_tags": ["算法模型", "社会创新"], "deadline": "2026-08-20T23:59:59+08:00", "submit_deadline": "2026-08-20T23:59:59+08:00", "prize": "€500+AI Gateway积分+OSFAIR 2027演讲名额", "format": "线上", "eligibility": "研究者、开发者、学生，所有技能水平", "free": true, "match_score": 50, "match_detail": {"domain": 16, "stage": 16, "tech": 8, "audience": 5, "accessibility": 5}, "rationale": "AI+Open Science非上镜精灵核心定位；但12周长周期适合搁置项目渐进开发；纯线上模式灵活", "discovered_at": "2026-06-12T01:50:00+08:00"}], "projects": [{"id": "proj_001", "name": "神灯AI·上镜训练助手（上镜精灵）", "tagline": "AI 实时镜头表现力教练——多模态大模型实时分析眼神、口才、语速，中文语音即时正向反馈，帮中国创作者克服镜头恐惧", "keywords": ["多模态AI", "计算机视觉", "语音合成TTS", "微信小程序", "实时分析", "Qwen-VL", "中文NLP", "教育科技"], "stage": "规划阶段/搁置", "target_users": "C端（内容创作者、知识博主、面试者、艺考生）", "need_opensource": false, "product_nature": "商用产品", "tech_stack": ["Qwen-VL-Max", "微信小程序", "腾讯云TTS", "云函数"], "prd_file": "神灯AI·上镜训练助手（上镜精灵） — 自动生成 PRD（.md", "prd_mtime": "2025-10-03", "prd_actual_mtime": "2026-05-25T09:13:49+08:00", "notes": "搁置中，MVP文档+2份BP就绪。国内蓝海窗口预计6-12个月。需出生，不是怕死。"}], "sources": [{"id": "s1", "name": "天池/阿里云", "url": "https://tianchi.aliyun.com/competition", "type": "平台", "active": true}, {"id": "s2", "name": "Kaggle", "url": "https://www.kaggle.com/competitions", "type": "平台", "active": true}, {"id": "s3", "name": "百度AI Studio", "url": "https://aistudio.baidu.com/competition", "type": "平台", "active": true}, {"id": "s4", "name": "和鲸Heywhale", "url": "https://www.heywhale.com/competition", "type": "平台", "active": true}, {"id": "s5", "name": "DataFountain", "url": "https://www.datafountain.cn/competitions", "type": "平台", "active": true}, {"id": "s6", "name": "思否SegmentFault", "url": "https://segmentfault.com/hackathon", "type": "社区", "active": true}, {"id": "s7", "name": "活动行", "url": "https://www.huodongxing.com/", "type": "活动", "active": true}, {"id": "s8", "name": "36氪", "url": "https://36kr.com/", "type": "媒体", "active": true}, {"id": "s9", "name": "腾讯云", "url": "https://cloud.tencent.com/developer/competition", "type": "平台", "active": true}, {"id": "s10", "name": "华为云", "url": "https://competition.huaweicloud.com/", "type": "平台", "active": true}, {"id": "s11", "name": "CompeteHub", "url": "https://competehub.com/", "type": "聚合", "active": true}, {"id": "s12", "name": "学术顶会Workshop", "url": "https://openreview.net/", "type": "学术", "active": true}], "feature_tags": ["个人生产率", "应用创新", "社会创新", "算法模型", "行业应用"]}
+	var all = D.matches || [];
+var sources = D.sources || [];
+var projects = D.projects || [];
+var tags = D.feature_tags || [];
+var activeTag = null;
+var smScore = 0;
+var sortCol = null;
+var sortDir = 1;
+var showExpired = false;
+
+function init(){
+    if(!all.length){
+        document.getElementById("mt-container").innerHTML='<div class="es"><div class="ic">&#9678;</div><h3>数据待生成</h3><p>比赛匹配数据尚未生成。</p></div>';
+        return;
+    }
+    document.getElementById("lst").textContent=fmtTime(D._meta?D._meta.last_search:null);
+    var _ac=all.filter(function(m){var dl=m.submit_deadline||m.deadline;return dl?!isExpired(dl):true;}).length;document.getElementById("stats").innerHTML='<div class="sc"><div class="v">'+_ac+' / '+all.length+'</div><div class="l">活跃匹配</div></div><div class="sc"><div class="v">'+(D._meta?D._meta.total_competitions_found||"-":"-")+'</div><div class="l">发现比赛</div></div><div class="sc"><div class="v">'+projects.length+'</div><div class="l">活跃项目</div></div><div class="sc"><div class="v">'+sources.filter(function(s){return s.active;}).length+'</div><div class="l">信息源</div></div>';
+    var sel=document.getElementById("pf");
+    for(var i=0;i<projects.length;i++){var n=projects[i].name;sel.innerHTML+='<option value="'+esa(n)+'">'+es(n)+'</option>';}
+    var tfHtml="";
+     for(var j=0;j<tags.length;j++){tfHtml+='<span class="tf" onclick="toggleTag(\''+tags[j]+'\',this)">'+tags[j]+'</span>';}
+    document.getElementById("tagFilters").innerHTML=tfHtml;
+    renderProjects();
+    renderSources();
+    af();
+}
+
+function switchTab(t){
+    var tabs=document.querySelectorAll(".tab");for(var i=0;i<tabs.length;i++)tabs[i].classList.remove("tab-a");
+    document.getElementById("tab-"+t).classList.add("tab-a");
+    var panels=document.querySelectorAll(".panel");for(var j=0;j<panels.length;j++)panels[j].classList.remove("panel-a");
+    document.getElementById("panel-"+t).classList.add("panel-a");
+    if(t==="sources")renderSources();
+    if(t==="projects")renderProjects();
+}
+
+function sortBy(c){if(sortCol===c){sortDir*=-1;}else{sortCol=c;sortDir=1;}document.querySelectorAll('.srt-i').forEach(function(e){e.textContent='';});document.getElementById('srt-'+c).textContent=sortDir===1?' ▲':' ▼';af();}
+
+function af(){
+    var pv=document.getElementById("pf").value;
+    var f=dedup(all,'competition_name').slice();
+    if(pv!=="all")f=f.filter(function(m){return m.project_name===pv;});
+    if(activeTag)f=f.filter(function(m){return(m.feature_tags||[]).indexOf(activeTag)>=0;});
+    smScore=parseInt(document.getElementById("sf").value)||0;
+    if(smScore>0)f=f.filter(function(m){return m.match_score>=smScore;});
+    if(sortCol){var df='';if(sortCol==='deadline'){df='deadline';}if(sortCol==='submit'){df='submit_deadline';}f.sort(function(a,b){var da=a[df]||'9999-12-31';var db=b[df]||'9999-12-31';return da===db?0:sortDir*(da<db?-1:1);});}else{f.sort(function(a,b){return b.match_score-a.match_score;});}
+    if(!showExpired)f=f.filter(function(m){var dl=m.submit_deadline||m.deadline;return dl?!isExpired(dl):true;});
+    renderTable(f);
+}
+
+function toggleTag(t,el){
+    if(activeTag===t){activeTag=null;el.classList.remove("tf-a");}
+    else{var at=document.querySelectorAll(".tf");for(var i=0;i<at.length;i++)at[i].classList.remove("tf-a");activeTag=t;el.classList.add("tf-a");}
+    af();
+}
+
+function renderTable(ms){
+    var el=document.getElementById("mt-container");
+    if(!ms.length){el.innerHTML='<div class="es"><div class="ic">&#9671;</div><h3>无匹配</h3><p>当前筛选条件下无匹配结果。</p></div>';return;}
+    var h='<div class="mt"><div class="mt-h"><span>匹配</span><span>项目</span><span>比赛</span><span>奖金</span><span class="srt-h" onclick="sortBy(\'deadline\')">报名截止<span class="srt-i" id="srt-deadline"></span></span><span class="srt-h" onclick="sortBy(\'submit\')">提交截止<span class="srt-i" id="srt-submit"></span></span><span>链接 / 特征</span></div>';
+    for(var i=0;i<ms.length;i++){
+        var m=ms[i];
+        var ft="";
+        var fts=m.feature_tags||[];
+        for(var j=0;j<fts.length;j++){ft+='<span class="tag tag-'+tagClass(fts[j])+'">'+fts[j]+'</span>';}
+        h+='<div class="mt-r">';
+        h+='<div><span class="score-dot '+(m.match_score>=70?"sd-h":m.match_score>=55?"sd-m":"sd-l")+'">'+(m.match_score||0)+'</span></div>';
+        h+='<div><span class="pn" title="'+esa(m.project_name)+'">'+es(m.project_name)+'</span></div>';
+        h+='<div class="cell"><div class="cell-name">'+es(m.competition_name)+'</div><div class="cell-meta">'+es(m.platform||"")+'</div></div>';
+        h+='<div class="prize">'+es(m.prize||"-")+'</div>';
+        h+='<div class="dl-text'+(isUrgent(m.deadline)?" urg":"")+'">'+fmtDeadline(m.deadline)+'</div>';
+        h+='<div class="dl-text">'+fmtDeadline(m.submit_deadline||m.deadline)+'</div>';
+        h+='<div><div class="links">';
+        h+='<a href="'+esa(m.register_url||m.competition_url||"#")+'" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none"><path d="M5 1H2v9h9V7" stroke="currentColor" stroke-width="1.2"/><path d="M4 8l7-7M7 1h4v4" stroke="currentColor" stroke-width="1.2"/></svg>报名</a>';
+        h+='<a href="'+esa(m.competition_url||"#")+'" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none"><path d="M5 1H2v9h9V7" stroke="currentColor" stroke-width="1.2"/><path d="M4 8l7-7M7 1h4v4" stroke="currentColor" stroke-width="1.2"/></svg>原始页面</a>';
+        h+='</div><div class="tags" style="margin-top:4px">'+ft+'</div></div>';
+        h+='</div>';
+    }
+    h+='</div>';el.innerHTML=h;
+}
+
+function renderProjects(){
+    var el=document.getElementById("projectsList");
+    if(!projects.length){el.innerHTML='<div class="card" style="margin-top:12px"><div class="card-h"><h3>已录入项目 (0)</h3></div><p style="font-size:11px;color:var(--t3)">暂无项目，上传 PRD 开始匹配。</p></div>';return;}
+    var h='<div class="card"><div class="card-h"><h3>已录入项目 ('+projects.length+')</h3></div>';
+    for(var i=0;i<projects.length;i++){var p=projects[i];h+='<div class="src-row"><span>'+es(p.name)+' <small>'+es(p.stage||"")+' '+es(p.product_nature||"")+'</small></span><div class="src-actions"><button onclick="viewProject('+i+')">查看</button></div></div>';}
+    h+='</div>';el.innerHTML=h;
+}
+
+function viewProject(i){
+    var p=projects[i];
+    var h='<h2>'+es(p.name)+'</h2>';
+    h+='<div class="form-group"><label>定位</label><div style="font-size:12px;color:var(--t2)">'+es(p.tagline||"-")+'</div></div>';
+    h+='<div class="form-row"><div class="form-group"><label>阶段</label><div style="font-size:12px">'+es(p.stage||"-")+'</div></div><div class="form-group"><label>性质</label><div style="font-size:12px">'+es(p.product_nature||"-")+'</div></div></div>';
+    h+='<div class="form-group"><label>关键词</label><div style="font-size:12px">'+(p.keywords||[]).join(" · ")+'</div></div>';
+    h+='<div class="form-group"><label>技术栈</label><div style="font-size:12px">'+(p.tech_stack||[]).join(" · ")+'</div></div>';
+    h+='<div class="form-group"><label>目标用户</label><div style="font-size:12px">'+es(p.target_users||"-")+'</div></div>';
+    h+='<div class="btn-row"><button class="btn" onclick="closeModal()">关闭</button></div>';
+    document.getElementById("modal").innerHTML=h;
+    document.getElementById("modalBg").classList.add("open");
+}
+
+function closeModal(){document.getElementById("modalBg").classList.remove("open");}
+
+async function uploadPRD(){
+    var name=document.getElementById("prdName").value.trim();
+    var fi=document.getElementById("prdFile");
+    var content="";
+    if(fi.files&&fi.files[0]){content=await fi.files[0].text();}
+    if(!name){toast("请输入项目名");return;}
+    if(!content){toast("请选择 PRD 文件");return;}
+    try{
+        var safeName=name.replace(/[\\/:*?"<>|]/g,"_");
+        var enc=new TextEncoder().encode(content);
+        var b64="";for(var k=0;k<enc.length;k++)b64+=String.fromCharCode(enc[k]);b64=btoa(b64);
+        await window.cowork.callMcpTool("mcp__workspace__bash",{
+            command:'echo "'+b64+'" | base64 -d > "/sessions/lucid-relaxed-johnson/mnt/AI比赛匹配看板/'+safeName+'.md"'
+        });
+        var tl=(content.match(/^#+\\s*(.+)/m)||["",""])[1]||content.split("\\n").filter(function(l){return l.trim().length>10;})[0]||"";tl=tl.replace(/^#+\\s*/, "").trim().substring(0,80);var pid="proj_"+("000"+(projects.length+1)).slice(-3);projects.push({id:pid,name:name,tagline:tl,keywords:[],stage:"待评估",target_users:"",need_opensource:false,product_nature:"未分类",tech_stack:[],prd_file:safeName+".md",prd_mtime:"",prd_actual_mtime:new Date().toISOString(),notes:"通过看板上传"});renderProjects();toast("项目已添加，正在触发匹配搜索...");try{await window.cowork.runScheduledTask("ai-competition-matcher");toast("匹配完成！请刷新看板查看结果");}catch(e2){toast("PRD 已保存，点击「立即搜索」触发匹配");}
+        fi.value="";document.getElementById("prdName").value="";
+    }catch(e){toast("保存失败: "+e.message);}
+}
+
+function renderSources(){
+    document.getElementById("srcCount").textContent=sources.length+" 个来源（活跃 "+(sources.filter(function(s){return s.active;}).length)+"）";
+    var h="";
+    for(var i=0;i<sources.length;i++){var s=sources[i];
+        h+='<div class="src-row"><span>'+es(s.name)+' <small>'+es(s.type)+'</small><span style="font-size:9px;color:var(--t3);margin-left:4px">'+es(s.access_mode||"search")+'/'+es(s.adapter_id||"-")+'</span>'+(!s.active?' <small style="color:var(--red)">[已冻结]</small>':'')+'</span><div class="src-actions"><button onclick="editSource('+i+')">编辑</button><button onclick="toggleSourceActive('+i+')">'+(s.active?'冻结':'激活')+'</button><button class="btn-del" onclick="deleteSource('+i+')">删除</button></div></div>';}
+    document.getElementById("sourcesList").innerHTML=h||'<p style="font-size:11px;color:var(--t3)">暂无信息源</p>';
+}color:var(--t3)">暂无信息源</p>';
+}
+
+function addSource(){
+    var n=document.getElementById("srcName").value.trim();
+    var u=document.getElementById("srcUrl").value.trim();
+    var t=document.getElementById("srcType").value;
+    var md=document.getElementById("srcMode").value;
+    var a=document.getElementById("srcAdapter").value;
+    var ac=document.getElementById("srcAdapterConfig").value.trim();
+    if(!n||!u){toast("名称和 URL 必填");return;}
+    var cfg={};
+    try{if(ac){cfg=JSON.parse(ac);}}catch(e){toast("适配器配置 JSON 格式错误");return;}
+    sources.push({id:"s"+(sources.length+1),name:n,url:u,type:t,active:true,access_mode:md,adapter_id:a,adapter_config:cfg});
+    document.getElementById("srcName").value="";document.getElementById("srcUrl").value="";document.getElementById("srcAdapterConfig").value="";
+    saveSources();renderSources();
+}
+
+function deleteSource(i){sources.splice(i,1);saveSources();renderSources();}
+function toggleSourceActive(i){
+    sources[i].active=!sources[i].active;
+    saveSources();renderSources();
+    toast(sources[i].active?"信息源已激活":"信息源已冻结");
+}
+function editSource(i){
+    var s=sources[i];
+    var h='<h2>编辑信息源</h2>';
+    h+='<div class="form-group"><label>名称</label><input type="text" id="editSrcName" value="'+esa(s.name)+'"></div>';
+    h+='<div class="form-group"><label>URL</label><input type="text" id="editSrcUrl" value="'+esa(s.url)+'"></div>';
+    h+='<div class="form-row"><div class="form-group"><label>类型</label><select id="editSrcType"><option value="平台" '+(s.type==="平台"?"selected":"")+'>平台</option><option value="社区" '+(s.type==="社区"?"selected":"")+'>社区</option><option value="活动" '+(s.type==="活动"?"selected":"")+'>活动</option><option value="媒体" '+(s.type==="媒体"?"selected":"")+'>媒体</option><option value="聚合" '+(s.type==="聚合"?"selected":"")+'>聚合</option><option value="学术" '+(s.type==="学术"?"selected":"")+'>学术</option><option value="其他" '+(s.type==="其他"?"selected":"")+'>其他</option></select></div></div>';
+    h+='<div class="btn-row"><button class="btn" onclick="closeEditSource('+i+')">取消</button><button class="btn-p" onclick="saveEditSource('+i+')">保存</button></div>';
+    document.getElementById("modal").innerHTML=h;
+    document.getElementById("modalBg").classList.add("open");
+}
+function saveEditSource(i){
+    var s=sources[i];
+    s.name=document.getElementById("editSrcName").value.trim();
+    s.url=document.getElementById("editSrcUrl").value.trim();
+    s.type=document.getElementById("editSrcType").value;
+    if(!s.name||!s.url){toast("名称和 URL 必填");return;}
+    closeModal();
+    saveSources();renderSources();
+}
+function closeEditSource(i){closeModal();}
+
+async function saveSources(){
+    try{
+        var json=JSON.stringify(sources);
+        var enc=new TextEncoder().encode(json);
+        var b64="";for(var k=0;k<enc.length;k++)b64+=String.fromCharCode(enc[k]);b64=btoa(b64);
+        await window.cowork.callMcpTool("mcp__workspace__bash",{
+            command:'echo "'+b64+'" | base64 -d > "/sessions/lucid-relaxed-johnson/mnt/AI比赛匹配看板/sources.json"'
+        });
+        toast("信息源已保存");
+    }catch(e){toast("保存失败: "+e.message);}
+}
+
+function tagClass(t){var m={"应用创新":"app","算法模型":"algo","行业应用":"ind","个人生产率":"prod","开源生态":"oss","数据科学":"ds","社会创新":"social"};return m[t]||"app";}
+
+function fmtTime(iso){if(!iso)return"-";try{return new Date(iso).toLocaleString("zh-CN",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});}catch(e){return iso;}}
+function fmtDeadline(d){if(!d)return"-";try{var days=Math.ceil((new Date(d)-new Date())/86400000);var ds=new Date(d).toLocaleString("zh-CN",{month:"short",day:"numeric"});if(days<0)return"已截止";if(days===0)return"今天截止";return ds+" ("+days+"天)";}catch(e){return String(d);}}
+function isExpired(d){if(!d)return false;try{return new Date(d)<new Date();}catch(e){return false;}}
+function toggleExpired(){showExpired=!showExpired;document.getElementById('expBtn').textContent=showExpired?'藏已截止':'显示已截止';af();}
+function dedup(a,k){var s={};return a.filter(function(e){var v=(e[k]||'')+'';if(s[v])return false;s[v]=true;return true;});}
+
+function isUrgent(d){if(!d)return false;try{var days=Math.ceil((new Date(d)-new Date())/86400000);return days>=0&&days<7;}catch(e){return false;}}
+function es(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function esa(s){return String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function toast(m){var t=document.querySelector(".toast");if(t)t.parentNode.removeChild(t);t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},3200);}
+
+async function doRefresh(){
+    var btn=document.getElementById("rb");if(!btn||btn.disabled)return;
+    btn.disabled=true;btn.innerHTML='<span class="sp"></span> 搜索中';
+    toast("已触发搜索...");
+    try{await window.cowork.runScheduledTask("ai-competition-matcher");toast("搜索完成，请稍后重新打开看板查看新结果");}
+    catch(e){toast("出错: "+e.message);}
+    finally{
+        btn.disabled=false;
+        btn.innerHTML='<svg viewBox="0 0 14 14" fill="none"><path d="M6 1.5A5.5 5.5 0 0 0 1 7.5M1.5 6.5A5.5 5.5 0 0 1 11.2 2.5M12.5 7.5A5.5 5.5 0 0 1 2.8 11.5M11.2 2.5H9m2.2 0V0.3M2.8 11.5H5m-2.2 0v2.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>立即搜索';
+    }
+}
+
+init();
+</script>
+</body>
+</html>

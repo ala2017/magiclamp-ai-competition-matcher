@@ -1,0 +1,10 @@
+﻿{
+  "name": "ai-competition-matcher",
+  "version": "1.0.0",
+  "description": "Automatic AI competition matcher with adapter-based multi-source search and customizable eligibility filtering.",
+  "source": "https://github.com/tianhuo/ai-competition-matcher",
+  "skills": ["ai-competition-matcher"],
+  "category": "Productivity",
+  "languages": ["zh-CN", "en"],
+  "platform": ["codex"]
+}

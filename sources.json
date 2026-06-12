@@ -1,0 +1,160 @@
+﻿[
+  {
+    "id": "s1",
+    "name": "天池/阿里云",
+    "url": "https://tianchi.aliyun.com/competition",
+    "type": "平台",
+    "active": true,
+    "access_mode": "search",
+    "adapter_id": "web_search",
+    "adapter_config": {
+      "search_terms": ["天池 大赛 2026 AI"],
+      "result_count": 10
+    }
+  },
+  {
+    "id": "s2",
+    "name": "Kaggle",
+    "url": "https://www.kaggle.com/competitions",
+    "type": "平台",
+    "active": true,
+    "access_mode": "crawl",
+    "adapter_id": "kaggle_api",
+    "adapter_config": {
+      "sort_by": "latest",
+      "limit": 20,
+      "use_api_first": true
+    }
+  },
+  {
+    "id": "s3",
+    "name": "百度AI Studio",
+    "url": "https://aistudio.baidu.com/competition",
+    "type": "平台",
+    "active": true,
+    "access_mode": "search",
+    "adapter_id": "web_search",
+    "adapter_config": {
+      "search_terms": ["百度 AI Studio 大赛 2026"],
+      "result_count": 10
+    }
+  },
+  {
+    "id": "s4",
+    "name": "和鲸Heywhale",
+    "url": "https://www.heywhale.com/competition",
+    "type": "平台",
+    "active": true,
+    "access_mode": "search",
+    "adapter_id": "web_search",
+    "adapter_config": {
+      "search_terms": ["和鲸 比赛 2026 AI"],
+      "result_count": 10
+    }
+  },
+  {
+    "id": "s5",
+    "name": "DataFountain",
+    "url": "https://www.datafountain.cn/competitions",
+    "type": "平台",
+    "active": true,
+    "access_mode": "search",
+    "adapter_id": "web_search",
+    "adapter_config": {
+      "search_terms": ["DataFountain 2026 AI"],
+      "result_count": 10
+    }
+  },
+  {
+    "id": "s6",
+    "name": "思否SegmentFault",
+    "url": "https://segmentfault.com/hackathon",
+    "type": "社区",
+    "active": true,
+    "access_mode": "search",
+    "adapter_id": "web_search",
+    "adapter_config": {
+      "search_terms": ["SegmentFault 黑客松 2026"],
+      "result_count": 10
+    }
+  },
+  {
+    "id": "s7",
+    "name": "活动行",
+    "url": "https://www.huodongxing.com/",
+    "type": "活动",
+    "active": true,
+    "access_mode": "search",
+    "adapter_id": "web_search",
+    "adapter_config": {
+      "search_terms": ["活动行 AI 大赛 2026"],
+      "result_count": 10
+    }
+  },
+  {
+    "id": "s8",
+    "name": "36氪",
+    "url": "https://36kr.com/",
+    "type": "媒体",
+    "active": true,
+    "access_mode": "search",
+    "adapter_id": "web_search",
+    "adapter_config": {
+      "search_terms": ["36氪 AI 创业大赛 2026"],
+      "result_count": 10
+    }
+  },
+  {
+    "id": "s9",
+    "name": "腾讯云",
+    "url": "https://cloud.tencent.com/developer/competition",
+    "type": "平台",
+    "active": true,
+    "access_mode": "search",
+    "adapter_id": "web_search",
+    "adapter_config": {
+      "search_terms": ["腾讯云 开发者大赛 2026"],
+      "result_count": 10
+    }
+  },
+  {
+    "id": "s10",
+    "name": "华为云",
+    "url": "https://competition.huaweicloud.com/",
+    "type": "平台",
+    "active": true,
+    "access_mode": "search",
+    "adapter_id": "web_search",
+    "adapter_config": {
+      "search_terms": ["华为云 大赛 2026"],
+      "result_count": 10
+    }
+  },
+  {
+    "id": "s11",
+    "name": "CompeteHub",
+    "url": "https://www.competehub.dev/zh",
+    "type": "聚合",
+    "active": true,
+    "access_mode": "crawl",
+    "adapter_id": "competehub",
+    "adapter_config": {
+      "locale": "zh",
+      "max_pages": 5,
+      "interval_hours": 24
+    }
+  },
+  {
+    "id": "s12",
+    "name": "学术顶会Workshop",
+    "url": "https://openreview.net/",
+    "type": "学术",
+    "active": true,
+    "access_mode": "crawl",
+    "adapter_id": "openreview",
+    "adapter_config": {
+      "conference_keywords": ["workshop", "challenge", "competition"],
+      "search_years": [2026]
+    }
+  }
+]

@@ -1,0 +1,17 @@
+﻿{
+  "name": "ai-competition-matcher-adapters",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI competition data source adapters",
+  "dependencies": {
+    "got": "^14.0.0",
+    "cheerio": "^1.0.0",
+    "playwright": "^1.52.0"
+  },
+  "scripts": {
+    "crawl:competehub": "node adapters/competehub.js",
+    "run": "node run_adapters.js",
+    "filter": "node filter_eligibility.js",
+    "all": "node run_adapters.js && node filter_eligibility.js"
+  }
+}

@@ -1,0 +1,51 @@
+﻿{
+  "name": "ai-competition-matcher",
+  "version": "1.0.0",
+  "description": "自动将项目 PRD 匹配合适的 AI 比赛，支持多信息源适配 + 用户自定义参赛资格筛选。",
+
+  "author": {
+    "name": "天火 & 灵芸",
+    "url": "https://github.com/tianhuo/ai-competition-matcher"
+  },
+
+  "homepage": "https://github.com/tianhuo/ai-competition-matcher",
+  "repository": "https://github.com/tianhuo/ai-competition-matcher",
+  "license": "MIT",
+
+  "keywords": [
+    "competition",
+    "ai",
+    "match",
+    "hackathon",
+    "kaggle",
+    "prd"
+  ],
+
+  "skills": "./skills/",
+
+  "interface": {
+    "displayName": "AI 比赛匹配看板",
+    "shortDescription": "项目 PRD 自动匹配 AI 比赛",
+    "longDescription": "自动将项目 PRD 匹配 AI 比赛，每日定时搜索 12+ 信息源，支持通用搜索和爬虫双模式适配器架构，用户可自定义参赛资格画像，提供 Live Artifact 交互看板。",
+
+    "developerName": "天火 & 灵芸",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+
+    "websiteURL": "https://github.com/tianhuo/ai-competition-matcher",
+    "privacyPolicyURL": "",
+    "termsOfServiceURL": "",
+
+    "brandColor": "#c9a44b",
+
+    "screenshots": [],
+
+    "defaultPrompt": [
+      "帮我搜索最新的 AI 比赛",
+      "为项目管理添加一个 PRD",
+      "查看比赛的匹配结果",
+      "添加新的信息源",
+      "更新参赛资格配置"
+    ]
+  }
+}

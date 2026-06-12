@@ -1,0 +1,24 @@
+﻿{
+  "__description": "用户参赛资格画像。修改此文件后需重新构建看板才能生效。",
+
+  "user": {
+    "region": "中国大陆",
+    "team_type": "个人",
+    "role": "独立开发者",
+    "age": 0,
+    "education": "不限",
+    "organization": "",
+    "experience": "不限",
+    "language": ["中文", "英文"]
+  },
+
+  "rules": {
+    "exclude_paid": true,
+    "exclude_enterprise_only": true,
+    "exclude_student_only": false,
+    "exclude_region_locked": false,
+    "exclude_offline_only": false,
+    "exclude_age_restricted": false,
+    "exclude_language_mismatch": false
+  }
+}

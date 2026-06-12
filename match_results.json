@@ -1,0 +1,519 @@
+{
+  "_meta": {
+    "last_search": "2026-06-12T01:12:42+08:00",
+    "total_matches": 17,
+    "total_competitions_found": 30,
+    "projects_scanned": 1
+  },
+  "matches": [
+    {
+      "match_id": "match_001",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "Build in Bilibili·AI创造公开赛",
+      "competition_url": "https://www.bilibili.com/blackboard/activity-aicreation2026.html",
+      "register_url": "https://www.bilibili.com/blackboard/activity-aicreation2026.html",
+      "platform": "B站哔哩哔哩",
+      "type": "评选",
+      "feature_tags": [
+        "应用创新",
+        "个人生产率"
+      ],
+      "deadline": "2026-08-20T23:59:59+08:00",
+      "submit_deadline": "2026-08-20T23:59:59+08:00",
+      "prize": "超130万元奖金池，冠军100万元",
+      "format": "线上",
+      "eligibility": "无限制，全民可参与",
+      "free": true,
+      "match_score": 78,
+      "match_detail": {
+        "domain": 32,
+        "stage": 18,
+        "tech": 10,
+        "audience": 10,
+        "accessibility": 8
+      },
+      "rationale": "B站核心创作者群与上镜精灵受众完全重叠；公开做产品的赛制适合原型阶段项目；纯线上无门槛",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_002",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "CICAS 2026 全国人工智能应用场景创新挑战赛 — 智能视听赛道",
+      "competition_url": "https://www.cicas.cn/",
+      "register_url": "https://www.cicas.cn/Reg/Detail/294",
+      "platform": "中国人工智能学会",
+      "type": "创业",
+      "feature_tags": [
+        "应用创新",
+        "行业应用",
+        "算法模型"
+      ],
+      "deadline": "2026-06-30T24:00:00+08:00",
+      "submit_deadline": "2026-06-30T24:00:00+08:00",
+      "prize": "创业资源对接 + 产业基金 + 政策支持",
+      "format": "混合",
+      "eligibility": "OPC/个人组、高校种子组、企业初创/成长组",
+      "free": true,
+      "match_score": 70,
+      "match_detail": {
+        "domain": 30,
+        "stage": 18,
+        "tech": 12,
+        "audience": 8,
+        "accessibility": 2
+      },
+      "rationale": "智能视听赛道覆盖CV+语音+多模态，与上镜精灵核心技术栈高度匹配；OPC个人组可参赛；报名截止6/30时间紧迫",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_003",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "第三届全球数智教育创新大赛 — AI for Teaching and Learning赛道",
+      "competition_url": "https://diidea.pku.edu.cn/competition2026/index.html",
+      "register_url": "https://diidea.pku.edu.cn/competition2026/index.html",
+      "platform": "北京大学 DI-IDEA联盟",
+      "type": "学术",
+      "feature_tags": [
+        "应用创新",
+        "行业应用"
+      ],
+      "deadline": "2026-08-31T23:59:59+08:00",
+      "submit_deadline": "2026-08-31T23:59:59+08:00",
+      "prize": "金奖3万元 + 价值3万元Tokens",
+      "format": "线上",
+      "eligibility": "高校师生、研究机构、开发者团队均可",
+      "free": true,
+      "match_score": 69,
+      "match_detail": {
+        "domain": 28,
+        "stage": 18,
+        "tech": 8,
+        "audience": 7,
+        "accessibility": 8
+      },
+      "rationale": "AI for T&L赛道与教育科技关键词高度匹配；上镜精灵的镜头表现力训练属AI教学工具范畴",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_004",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "2026科大讯飞AI开发者大赛 — 语音/教育赛题",
+      "competition_url": "https://challenge.xfyun.cn/",
+      "register_url": "https://challenge.xfyun.cn/",
+      "platform": "科大讯飞",
+      "type": "数据科学",
+      "feature_tags": [
+        "应用创新",
+        "算法模型",
+        "行业应用"
+      ],
+      "deadline": "2026-10-31T23:59:59+08:00",
+      "submit_deadline": "2026-10-31T23:59:59+08:00",
+      "prize": "各赛题不等，含奖金+Token资源+创业孵化+讯飞生态支持",
+      "format": "线上",
+      "eligibility": "全球开发者，个人或团队均可",
+      "free": true,
+      "match_score": 68,
+      "match_detail": {
+        "domain": 26,
+        "stage": 18,
+        "tech": 12,
+        "audience": 7,
+        "accessibility": 5
+      },
+      "rationale": "含语音合成/识别/教育赛题，与上镜精灵TTS+教育方向高度相关；108道赛题覆盖广；首次设Skill赛道",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_005",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "DreamSeed种梦计划 — AI应用开发大赛",
+      "competition_url": "https://www.aitop100.cn/infomation/details/33910.html",
+      "register_url": "",
+      "platform": "DreamSeed",
+      "type": "创业",
+      "feature_tags": [
+        "应用创新",
+        "个人生产率"
+      ],
+      "deadline": "2026-06-25T23:59:59+08:00",
+      "submit_deadline": "2026-06-25T23:59:59+08:00",
+      "prize": "50万元现金奖金池",
+      "format": "线上",
+      "eligibility": "个人开发者可参赛，不限背景",
+      "free": true,
+      "match_score": 62,
+      "match_detail": {
+        "domain": 22,
+        "stage": 18,
+        "tech": 8,
+        "audience": 6,
+        "accessibility": 8
+      },
+      "rationale": "AI应用开发赛道包容性强；上镜精灵原型可快速提交参赛；报名截止6/25时间紧张",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_006",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "2026全民AI创作大赛 — AI数字人/智能体赛道",
+      "competition_url": "https://news.dayoo.com/guangdong/202605/23/139996_54963050.htm",
+      "register_url": "",
+      "platform": "广东省/拍我AI",
+      "type": "评选",
+      "feature_tags": [
+        "应用创新",
+        "个人生产率"
+      ],
+      "deadline": "2026-08-31T23:59:59+08:00",
+      "submit_deadline": "2026-08-31T23:59:59+08:00",
+      "prize": "丰厚奖金+证书+平台资源",
+      "format": "线上",
+      "eligibility": "不限年龄学历，全民可参与",
+      "free": true,
+      "match_score": 61,
+      "match_detail": {
+        "domain": 22,
+        "stage": 18,
+        "tech": 5,
+        "audience": 8,
+        "accessibility": 8
+      },
+      "rationale": "AI数字人/智能体赛道可匹配上镜精灵的实时反馈教练形态；截止日期充裕；零门槛参赛",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_007",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "抖音AI创作大赛",
+      "competition_url": "https://www.qbitai.com/2026/06/433832.html",
+      "register_url": "",
+      "platform": "抖音/即梦",
+      "type": "评选",
+      "feature_tags": [
+        "个人生产率",
+        "应用创新"
+      ],
+      "deadline": "2026-08-20T23:59:59+08:00",
+      "submit_deadline": "2026-08-20T23:59:59+08:00",
+      "prize": "400万现金+2000万积分，冠军100万现金",
+      "format": "线上",
+      "eligibility": "全民可参与，个人/团队均可",
+      "free": true,
+      "match_score": 59,
+      "match_detail": {
+        "domain": 18,
+        "stage": 18,
+        "tech": 5,
+        "audience": 10,
+        "accessibility": 8
+      },
+      "rationale": "上镜精灵直接服务内容创作者的镜头表现力，与抖音创作者生态重叠；但比赛侧重AI叙事片而非工具开发",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_008",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "第二届'秒哒杯'人工智能通识应用大赛暨青创OPC创意大赛",
+      "competition_url": "https://www.aitop100.cn/infomation/details/33800.html",
+      "register_url": "https://www.aitop100.cn/infomation/details/33800.html",
+      "platform": "百度智能云",
+      "type": "评选",
+      "feature_tags": [
+        "应用创新",
+        "个人生产率"
+      ],
+      "deadline": "2026-06-30T23:59:59+08:00",
+      "submit_deadline": "2026-06-30T23:59:59+08:00",
+      "prize": "一等奖3000元+创业资金包+百度实习机会",
+      "format": "线上",
+      "eligibility": "高校师生、企事业单位人员、青年创业者及OPC实践者",
+      "free": true,
+      "match_score": 58,
+      "match_detail": {
+        "domain": 20,
+        "stage": 18,
+        "tech": 5,
+        "audience": 8,
+        "accessibility": 7
+      },
+      "rationale": "零代码AI应用赛道适合快速验证原型；OPC模式匹配独立开发者；但技术栈与百度平台绑定",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_009",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "'华为云杯'2026人工智能OPC应用创新大赛",
+      "competition_url": "http://www.sipac.gov.cn/kjhxxhj/toutiao/202604/11778853d99946329b3edbe6f0d905b1.shtml",
+      "register_url": "https://developer.huaweicloud.com/",
+      "platform": "华为云/苏州工业园区",
+      "type": "创业",
+      "feature_tags": [
+        "应用创新",
+        "个人生产率"
+      ],
+      "deadline": "2026-07-31T23:59:59+08:00",
+      "submit_deadline": "2026-07-31T23:59:59+08:00",
+      "prize": "创客赛道最高10万元+华为云资源+苏州园区政策",
+      "format": "线上",
+      "eligibility": "全社会开放，个人/高校/创业团队均可",
+      "free": true,
+      "match_score": 57,
+      "match_detail": {
+        "domain": 20,
+        "stage": 18,
+        "tech": 5,
+        "audience": 8,
+        "accessibility": 6
+      },
+      "rationale": "OPC主题匹配独立开发者模式；AI应用创新方向包容；但技术栈向华为云倾斜",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_010",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "第八届浦东新区人工智能创新应用竞赛",
+      "competition_url": "https://1574988621815.huodongxing.com/event/2864248669100",
+      "register_url": "https://1574988621815.huodongxing.com/event/2864248669100",
+      "platform": "浦东新区政府",
+      "type": "评选",
+      "feature_tags": [
+        "应用创新",
+        "行业应用"
+      ],
+      "deadline": "2026-07-31T23:59:59+08:00",
+      "submit_deadline": "2026-07-31T23:59:59+08:00",
+      "prize": "政策对接+资本对接+技能证书",
+      "format": "混合",
+      "eligibility": "个人或团队均可，分专业组和应用组",
+      "free": true,
+      "match_score": 56,
+      "match_detail": {
+        "domain": 20,
+        "stage": 18,
+        "tech": 5,
+        "audience": 7,
+        "accessibility": 6
+      },
+      "rationale": "政府级赛事有政策资源价值；AI应用组可匹配上镜精灵产品形态；个人开发者可参与",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_011",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "星海杯AIGC全球挑战赛",
+      "competition_url": "https://www.aitop100.cn/infomation/details/33910.html",
+      "register_url": "",
+      "platform": "星海杯组委会",
+      "type": "评选",
+      "feature_tags": [
+        "应用创新",
+        "个人生产率"
+      ],
+      "deadline": "2026-07-31T23:59:59+08:00",
+      "submit_deadline": "2026-07-31T23:59:59+08:00",
+      "prize": "高额现金奖+平台资源",
+      "format": "线上",
+      "eligibility": "个人/团队均可，全球创作者",
+      "free": true,
+      "match_score": 55,
+      "match_detail": {
+        "domain": 16,
+        "stage": 18,
+        "tech": 5,
+        "audience": 8,
+        "accessibility": 8
+      },
+      "rationale": "AI视频创作赛道与上镜精灵的创作者受众有重叠；但比赛侧重内容创作而非工具开发",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_012",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "AdventureX 2026 全球青年创造者黑客松",
+      "competition_url": "https://adventure-x.org/zh",
+      "register_url": "https://adventure-x.org/zh",
+      "platform": "AdventureX",
+      "type": "黑客松",
+      "feature_tags": [
+        "应用创新",
+        "个人生产率"
+      ],
+      "deadline": "2026-07-22T10:00:00+08:00",
+      "submit_deadline": "2026-07-22T10:00:00+08:00",
+      "prize": "100万元奖金池+60万元参赛补贴",
+      "format": "线下",
+      "eligibility": "全球青年创造者，免费报名选拔",
+      "free": true,
+      "match_score": 55,
+      "match_detail": {
+        "domain": 22,
+        "stage": 16,
+        "tech": 8,
+        "audience": 6,
+        "accessibility": 3
+      },
+      "rationale": "AI创作主题契合；超高奖金池；但需线下到杭州参赛，搁置阶段项目可能时间不足",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_013",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "2026CCL系列赛 — 中文NLP评测大赛",
+      "competition_url": "https://tianchi.aliyun.com/competition/ctf/",
+      "register_url": "https://tianchi.aliyun.com/competition/ctf/",
+      "platform": "阿里云天池/CCL",
+      "type": "数据科学",
+      "feature_tags": [
+        "算法模型"
+      ],
+      "deadline": "2026-12-31T23:59:59+08:00",
+      "submit_deadline": "2026-12-31T23:59:59+08:00",
+      "prize": "¥40,000元奖金池",
+      "format": "线上",
+      "eligibility": "全球开发者，个人或团队均可",
+      "free": true,
+      "match_score": 54,
+      "match_detail": {
+        "domain": 14,
+        "stage": 16,
+        "tech": 12,
+        "audience": 4,
+        "accessibility": 8
+      },
+      "rationale": "中文NLP评测与上镜精灵的中文NLP技术栈匹配；但偏算法评测而非应用开发，与商用产品方向有差异",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_014",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "Microsoft Agents League Hack @ AI Skills Fest",
+      "competition_url": "https://developer.microsoft.com/en-us/reactor/series/S-1658/",
+      "register_url": "https://developer.microsoft.com/en-us/reactor/series/S-1658/",
+      "platform": "Microsoft Reactor",
+      "type": "黑客松",
+      "feature_tags": [
+        "应用创新"
+      ],
+      "deadline": "2026-06-12T23:59:59+08:00",
+      "submit_deadline": "2026-06-12T23:59:59+08:00",
+      "prize": "奖项+曝光+Microsoft技术资源",
+      "format": "线上",
+      "eligibility": "全球开发者，免费参与",
+      "free": true,
+      "match_score": 54,
+      "match_detail": {
+        "domain": 18,
+        "stage": 18,
+        "tech": 5,
+        "audience": 5,
+        "accessibility": 8
+      },
+      "rationale": "AI Agent赛道可包装上镜精灵为AI教练Agent；但技术栈绑定Microsoft生态；今天(6/12)是最后一天",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_015",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "UCWS 黑客松大赛 (AI Agent) — 线上+新加坡决赛",
+      "competition_url": "https://9462631865281.huodongxing.com/event/3861560304400",
+      "register_url": "https://9462631865281.huodongxing.com/event/3861560304400",
+      "platform": "灵思先见/活动行",
+      "type": "黑客松",
+      "feature_tags": [
+        "应用创新",
+        "个人生产率"
+      ],
+      "deadline": "2026-06-13T18:00:00+08:00",
+      "submit_deadline": "2026-06-13T18:00:00+08:00",
+      "prize": "40,000美元（4赛道×10,000美元）",
+      "format": "混合",
+      "eligibility": "全球开发者，无限制",
+      "free": true,
+      "match_score": 54,
+      "match_detail": {
+        "domain": 18,
+        "stage": 16,
+        "tech": 8,
+        "audience": 7,
+        "accessibility": 5
+      },
+      "rationale": "Agent应用赛道可包装上镜精灵为AI教练Agent；全球化赛事曝光价值高；线下决赛在新加坡参与成本高",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_016",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "Qoder码力星期四·AI智能体大赛（天池/海信）",
+      "competition_url": "https://tianchi.aliyun.com/competition/ctf/",
+      "register_url": "https://tianchi.aliyun.com/competition/ctf/",
+      "platform": "阿里云天池/海信",
+      "type": "数据科学",
+      "feature_tags": [
+        "应用创新"
+      ],
+      "deadline": "2026-06-22T23:59:59+08:00",
+      "submit_deadline": "2026-06-22T23:59:59+08:00",
+      "prize": "企业资源+阿里生态支持",
+      "format": "线上",
+      "eligibility": "开发者个人或团队均可",
+      "free": true,
+      "match_score": 53,
+      "match_detail": {
+        "domain": 18,
+        "stage": 18,
+        "tech": 7,
+        "audience": 5,
+        "accessibility": 5
+      },
+      "rationale": "AI智能体大赛包容性强；上镜精灵的实时反馈Agent形态可参赛；但赛题偏企业CAD场景",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    },
+    {
+      "match_id": "match_017",
+      "project_id": "proj_001",
+      "project_name": "神灯AI·上镜训练助手（上镜精灵）",
+      "competition_name": "OpenAIRE AI Hackathon 2026",
+      "competition_url": "https://www.openaire.eu/announcement-openaire-ai-hackathon",
+      "register_url": "https://www.openaire.eu/",
+      "platform": "OpenAIRE",
+      "type": "黑客松",
+      "feature_tags": [
+        "算法模型",
+        "社会创新"
+      ],
+      "deadline": "2026-08-20T23:59:59+08:00",
+      "submit_deadline": "2026-08-20T23:59:59+08:00",
+      "prize": "€500+AI Gateway积分+OSFAIR 2027演讲名额",
+      "format": "线上",
+      "eligibility": "研究者、开发者、学生，所有技能水平",
+      "free": true,
+      "match_score": 50,
+      "match_detail": {
+        "domain": 16,
+        "stage": 16,
+        "tech": 8,
+        "audience": 5,
+        "accessibility": 5
+      },
+      "rationale": "AI+Open Science非上镜精灵核心定位；但12周长周期适合搁置项目渐进开发；纯线上模式灵活",
+      "discovered_at": "2026-06-12T01:50:00+08:00"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+scripts/data/
+scripts/node_modules/
+存档/
+*.log
+*.bak
+node_modules/
